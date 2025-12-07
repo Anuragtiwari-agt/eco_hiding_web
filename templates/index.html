@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Eco-Hiding Watermarker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Anton font for heading, Roboto for body -->
+    <link href="https://fonts.googleapis.com/css?family=Anton|Roboto:400,700" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+    body, html {
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+        font-family: 'Roboto', Arial, sans-serif;
+        background: #232946;
+    }
+    .bg-anim {
+        position: fixed;
+        inset: 0;
+        width: 100vw; height: 100vh;
+        z-index: -3;
+        pointer-events: none;
+        overflow: hidden;
+    }
+    .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: .32;
+        animation: blobanim 17s ease-in-out infinite alternate;
+    }
+    .blob.purple {
+        top: 10%; left: 60%;
+        width: 520px; height: 420px;
+        background: #d0aaff;
+        animation-delay: -1s;
+    }
+    .blob.blue {
+        top: 60%; left: 10%;
+        width: 370px; height: 320px;
+        background: #64dfdf;
+        animation-delay: +3s;
+    }
+    @keyframes blobanim {
+        0%,100% {transform: scale(1);}
+        30% {transform: scale(1.18) translateX(7%) skewY(1deg);}
+        60% {transform: scale(.88) translateY(7%);}
+    }
+    .wrapper { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;}
+    /* --- Animated Heading --- */
+    .heading-anim-wrap { 
+        display: flex; flex-direction: column; align-items: center; padding-top: 36px; margin-bottom: 12px;
+    }
+    .word {
+        font-family: 'Anton', sans-serif;
+        perspective: 1000px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: clamp(2.5rem, 6vw, 90px);
+        letter-spacing: .09em;
+        margin-bottom: 14px;
+        color: #1b1d44;
+        padding-bottom: .12em;
+        user-select: none;
+    }
+    .word span {
+        cursor: pointer;
+        display: inline-block;
+        font-size: inherit;
+        user-select: none;
+        line-height: .8;
+        transition: color 0.1s;
+        margin: 0 0.01em;
+    }
+    .word span.active {
+        animation: balance .9s cubic-bezier(.3,1.7,.53,.98);
+        color: #6746ed;
+        transform-origin: bottom left;
+    }
+    @keyframes balance {
+        0%,100% { transform: rotateZ(0deg);}
+        20% { transform: rotateZ(-32deg);}
+        60% { transform: rotateZ(25deg);}
+        85% { transform: rotateZ(-10deg);}
+    }
+    /* --- Glass Card & Form --- */
+    .glass-panel {
+        background: rgba(255,255,255,0.18);
+        box-shadow: 0 12px 52px 0 rgba(31,38,135,.27), 0 1.5px 7px #8ad;
+        backdrop-filter: blur(13px);
+        -webkit-backdrop-filter: blur(13px);
+        border-radius: 22px;
+        border: 1.4px solid rgba(240,240,255,0.18);
+        max-width: 700px;
+        width: 97vw;
+        margin: 27px 0 20px 0;
+        padding: 38px 36px 29px 36px;
+        animation: floatup 1s cubic-bezier(.18,.95,.65,1) both;
+    }
+    @keyframes floatup {
+      from {transform: translateY(60px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+    .fancy-form { display: flex; flex-direction: column; gap: 19px; }
+    .input-card {
+        background: rgba(255,255,255,0.31);
+        padding: 13px 12px 30px 15px;
+        border-radius: 11px;
+        margin-bottom: 0;
+        box-shadow: 0 3px 11px #c2c0ff16;
+        border: 1.4px solid #e2eeff3e;
+        transition: box-shadow 0.24s;
+    }
+    .input-card:focus-within, .input-card:hover {
+        box-shadow: 0 6px 24px #9dbfff18;
+        border-color: #c7e2ff75;
+    }
+    .input-card label span {
+        font-weight: 500;
+        color: #193c61;
+        margin-right: 10px;
+        font-size: 1.16em;
+    }
+    input[type="file"],input[type="text"] {
+        margin-top: 7px;
+        font-size: 1.06rem;
+        display: block;
+        width: 100%;
+        border: 1.3px solid #bbcde0;
+        border-radius: 7px;
+        padding: 8px;
+        box-sizing: border-box;
+        background: #fbfbfb;
+        transition: border-color 0.18s;
+    }
+    input[type="file"]:focus, input[type="text"]:focus {
+        border-color: #2ec6e6;
+        outline: none;
+    }
+    .type-switch {
+        margin: 12px 0 0 0;
+        font-size: 1.06rem;
+        color: #2e2e72;
+        font-weight: 500;
+        gap: 18px;
+        display: flex; align-items: center;
+    }
+    .type-switch label {margin: 0 18px 0 5px;}
+    .type-switch input[type="radio"] {margin-left: 16px;}
+    .errorbox {
+        background: #ffeaea;
+        color: #d13b3b;
+        padding: 9px 15px;
+        border-radius: 8px;
+        margin: 18px 0 0 0;
+        min-height: 1rem; font-size: 1.1em;
+        border: 1.5px solid #ffb2b2;
+    }
+    .primary-btn {
+        background: linear-gradient(90deg, #32e4fc 20%, #7f55fb 80%);
+        color: #fff;
+        border: none;
+        padding: 12px 0;
+        font-size: 1.14rem;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 21px;
+        font-weight: bold;
+        transition: background 0.15s, box-shadow 0.11s;
+        letter-spacing: .7px;
+        box-shadow: 0 3px 18px #a5cfff0f;
+        position: relative;
+        overflow: hidden;
+    }
+    .primary-btn:focus, .primary-btn:hover {
+        background: linear-gradient(90deg, #57eafc 10%, #b983ff 100%);
+        box-shadow: 0 8px 24px #bb9dff45;
+    }
+    .ripplecircle {
+        position: absolute;
+        border-radius: 100%;
+        background: #44f6ffa2;
+        animation: rippleanim .6s linear;
+        transform: translate(-50%,-50%);
+        width: 3px; height: 3px;
+        pointer-events: none;
+    }
+    @keyframes rippleanim {
+        to { width:290px; height:110px; opacity:0; }
+    }
+    .results-card {
+        margin-top: 25px;
+        background: rgba(255,255,255,0.23);
+        border-radius: 18px;
+        box-shadow: 0 3px 23px #b6dfff27;
+        border: 1.3px solid #aae4ff33;
+        padding: 22px 12px 10px 12px;
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+        transition: opacity 0.45s cubic-bezier(.29,.82,.68,1.1), transform .5s cubic-bezier(.26,.79,.62,1.04);
+    }
+    .fadein { opacity: 1 !important; transform: translateY(0) scale(1) !important;}
+    .images {
+        display: flex;
+        gap: 34px;
+        margin: 29px 0 14px 0;
+        justify-content: center;
+    }
+    .images div {
+        text-align: center;
+        width: 170px;
+    }
+    .img-wrap {
+        background: linear-gradient(135deg,#d6f6ff7a 55%,#fdedfe6e);
+        border-radius: 10px;
+        box-shadow: 0 4px 20px #b6a7f350;
+        padding: 7px;
+        margin-top: 13px;
+        min-height: 128px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .images img {
+        width: 99%;
+        max-width: 150px;
+        border-radius: 9px;
+        border: 1.7px solid #b6e9ec;
+        min-height: 90px;
+        object-fit: cover;
+        background: #f8ffff;
+        opacity: 0;
+        transform: scale(0.96);
+        transition: opacity 0.46s cubic-bezier(.29,.86,.78,1.4), transform .4s cubic-bezier(.29,.82,.68,1.2);
+    }
+    .img-fadein {
+        opacity: 1 !important;
+        transform: scale(1) !important;
+    }
+    #metrics {
+        font-size: 1.17rem;
+        font-family: monospace;
+        color: #232e3e;
+        background: #eff4faeb;
+        margin: 16px 0 12px 0;
+        padding: 10px 13px;
+        border-radius: 10px;
+        display: inline-block;
+    }
+    footer {
+        padding: 22px 0 12px 0;
+        text-align: center;
+        color: #9cb2d9;
+        font-size: 1.07rem;
+        width: 100vw;
+        opacity: 0.99;
+        letter-spacing: .7px;
+    }
+    footer a {color: #64b5f6;}
+    @media (max-width: 700px) {
+        .glass-panel {padding: 10vw 2.1vw;}
+        .images {flex-direction: column; gap: 19px;}
+        .images div {width: 99vw;}
+    }
+    </style>
+</head>
+<body>
+<div class="bg-anim">
+    <div class="blob purple"></div>
+    <div class="blob blue"></div>
+</div>
+<div class="wrapper">
+    <!-- Animated Heading -->
+    <div class="heading-anim-wrap">
+      <div class="word" id="animatedHeading">
+        <span>E</span><span>C</span><span>O</span><span>-</span><span>H</span><span>I</span><span>D</span><span>I</span><span>N</span><span>G</span>
+        <span>&nbsp;</span>
+        <span>W</span><span>A</span><span>T</span><span>E</span><span>R</span><span>M</span><span>A</span><span>R</span><span>K</span><span>E</span><span>R</span>
+      </div>
+    </div>
+    <div class="glass-panel">
+        <form id="watermarkForm" enctype="multipart/form-data" method="post" class="fancy-form">
+            <div class="input-card">
+                <label for="cover_input"><span>Cover Image</span>
+                    <input id="cover_input" type="file" name="cover_image" accept=".png,.jpg,.jpeg" required>
+                </label>
+            </div>
+            <div class="type-switch">
+                <input type="radio" id="wm_type_image" name="wm_type" value="image" checked onchange="toggleWMType()">
+                <label for="wm_type_image">Image Watermark</label>
+                <input type="radio" id="wm_type_text" name="wm_type" value="text" onchange="toggleWMType()">
+                <label for="wm_type_text">Text Watermark</label>
+            </div>
+            <div class="input-card" id="watermarkImageInput">
+                <label for="wmimg_input"><span>Watermark Image</span>
+                    <input id="wmimg_input" type="file" name="watermark_image" accept=".png,.jpg,.jpeg">
+                </label>
+            </div>
+            <div class="input-card" id="watermarkTextInput" style="display:none;">
+                <label for="wmtext_input"><span>Text</span>
+                    <input id="wmtext_input" type="text" name="wm_text" maxlength="30" placeholder="Enter watermark text">
+                </label>
+            </div>
+            <button type="submit" class="primary-btn ripple">Embed Watermark</button>
+        </form>
+        <div id="errorbox" class="errorbox"></div>
+        <div id="results" class="results-card" style="display:none;">
+            <h2>Results</h2>
+            <div class="images">
+                <div>
+                    <strong>Original</strong>
+                    <div class="img-wrap"><img id="img_cover" src="" class="result-img"></div>
+                </div>
+                <div>
+                    <strong>Watermarked</strong>
+                    <div class="img-wrap"><img id="img_watermarked" src="" class="result-img"></div>
+                </div>
+                <div>
+                    <strong>Extracted</strong>
+                    <div class="img-wrap"><img id="img_extracted" src="" class="result-img"></div>
+                </div>
+            </div>
+            <div id="metrics"></div>
+        </div>
+    </div>
+</div>
+<script>
+// Toggle for watermark type
+function toggleWMType() {
+    if(document.getElementById('wm_type_text').checked) {
+        document.getElementById('watermarkImageInput').style.display = 'none';
+        document.getElementById('watermarkTextInput').style.display = 'block';
+    } else {
+        document.getElementById('watermarkImageInput').style.display = 'block';
+        document.getElementById('watermarkTextInput').style.display = 'none';
+    }
+}
+
+// Form submit, async POST
+document.getElementById('watermarkForm').onsubmit = async function(e) {
+    e.preventDefault();
+    document.getElementById('results').style.display = 'none';
+    document.getElementById('errorbox').textContent = '';
+    const form = e.target;
+    const data = new FormData(form);
+
+    let response = await fetch('/process', { method: 'POST', body: data });
+    let result = await response.json();
+    if (result.error) {
+        document.getElementById('errorbox').textContent = result.error;
+        return;
+    }
+    document.getElementById('img_cover').src = result.cover_url + '?t=' + new Date().getTime();
+    document.getElementById('img_watermarked').src = result.watermarked_url + '?t=' + new Date().getTime();
+    document.getElementById('img_extracted').src = result.extracted_url + '?t=' + new Date().getTime();
+    document.getElementById('metrics').innerHTML =
+        `<b>MSE:</b> ${result.mse} &nbsp; <b>PSNR:</b> ${result.psnr} dB &nbsp; <b>SSIM:</b> ${result.ssim}`;
+    // Animate results card and images
+    document.getElementById('results').style.display = 'block';
+    document.getElementById('results').classList.remove('fadein');
+    void document.getElementById('results').offsetWidth;
+    document.getElementById('results').classList.add('fadein');
+    let imgs = document.querySelectorAll('.result-img');
+    for (let img of imgs) {
+        img.classList.remove('img-fadein');
+        void img.offsetWidth;
+        img.classList.add('img-fadein');
+    }
+};
+// Button ripple
+document.querySelectorAll('.ripple').forEach(btn=>{
+    btn.onclick = function(e) {
+        let rect = this.getBoundingClientRect();
+        let circle = document.createElement("span");
+        circle.className = "ripplecircle";
+        circle.style.left = (e.clientX - rect.left) + "px";
+        circle.style.top = (e.clientY - rect.top) + "px";
+        this.appendChild(circle);
+        setTimeout(()=>circle.remove(), 650);
+    }
+});
+// Animated heading JS
+const spans = document.querySelectorAll('.word span');
+spans.forEach((span, idx) => {
+    span.addEventListener('click', e => { e.target.classList.add('active'); });
+    span.addEventListener('animationend', e => { e.target.classList.remove('active'); });
+    // Initial animation, staggered
+    setTimeout(() => { span.classList.add('active'); }, 700 + 82 * idx);
+});
+</script>
+</body>
+</html>
