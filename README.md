@@ -1,93 +1,121 @@
-🔒 Eco-Hiding Watermarker
-Eco-Hiding Watermarker is a web-based steganography application that allows users to invisibly embed watermarks (either images or text) into a cover image using the Least Significant Bit (LSB) technique.
+# Eco-Hiding Watermarker
 
-The application features a modern, animated "Glassmorphism" UI and provides real-time steganalysis metrics (MSE, PSNR, SSIM) to evaluate the imperceptibility of the watermark.
+A Flask-based web application for grayscale Least Significant Bit (LSB) image watermarking with real-time imperceptibility metrics (**MSE**, **PSNR**, and **SSIM**). Users can embed either an image watermark or a generated text watermark into a cover image through a glassmorphism web interface.
 
-✨ Features
-+ Dual Watermarking Modes:
+---
 
-    + Image-in-Image: Hide a secret image inside a cover image.
+## Features
 
-    + Text-in-Image: Generate a text watermark on the fly and hide it inside a cover image.
+- **Dual Watermarking Modes**
+  - **Image-in-Image:** Embed a grayscale watermark image inside a cover image.
+  - **Text-in-Image:** Render up to 30 characters of custom text onto a `256×256` binary canvas and embed it into a cover image.
+- **Real-Time Steganalysis Metrics:** Computes and displays **MSE** (Mean Squared Error), **PSNR** (Peak Signal-to-Noise Ratio in dB), and **SSIM** (Structural Similarity Index).
+- **Interactive Web UI:** Glassmorphism card layout with animated background blobs, interactive heading letters, and asynchronous form submission via the Fetch API.
+- **Local Processing:** All image processing and metric calculations run locally in Python (`OpenCV`, `NumPy`, `scikit-image`).
 
-+ Invisible Embedding: Uses LSB steganography to ensure the cover image looks virtually identical to the original.
+---
 
-+ Real-Time Metrics: Automatically calculates and displays:
+## Tech Stack
 
-    + MSE (Mean Squared Error): The average squared difference between estimated values and the actual value.
+- **Backend:** Python 3, Flask
+- **Image Processing & Metrics:** OpenCV (`opencv-python`), NumPy (`numpy`), scikit-image (`scikit-image`)
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript
 
-    + PSNR (Peak Signal-to-Noise Ratio): A measure of quality reconstruction.
+---
 
-    + SSIM (Structural Similarity Index): How similar the two images are perceptually (1.0 is identical).
+## Project Structure
 
-+ Modern UI: Responsive design with animated blobs, glassmorphism panels, and interactive elements.
+```text
+eco_hiding_web/
+├── app.py                        # Flask server & routes (/, /process, /uploads/<filename>)
+├── eco_hiding.py                 # Watermark generation, embedding, extraction & metrics
+├── requirements.txt              # Python dependencies
+├── Eco-hiding watermarker.docx   # Project report / documentation
+├── static/
+│   └── style.css                 # Stylesheet
+└── templates/
+    └── index.html                # Web UI template
+```
 
-+ Secure: All processing is done locally via the Python backend; uploaded files are handled temporarily.
+---
 
-🛠️ Tech Stack
-+ Frontend: HTML5, CSS3 (Animations, Flexbox), JavaScript (Fetch API).
+## Installation & Setup
 
-+ Backend: Python 3, Flask.
+### 1. Clone the Repository
 
-+ Image Processing: OpenCV (cv2), NumPy, Scikit-image.
+```bash
+git clone https://github.com/Anuragtiwari-agt/eco_hiding_web.git
+cd eco_hiding_web
+```
 
-📂 Project Structure
-To run this application successfully, you must organize the files into the specific Flask directory structure shown below:
+### 2. Create a Virtual Environment (Recommended)
 
-<img width="700" height="286" alt="image" src="https://github.com/user-attachments/assets/3f7de9cb-8b17-4263-804e-351fb9835ef5" />
-
-
-🚀 Installation & Setup
-1. Clone or Download
-Download the files and arrange them according to the Project Structure above.
-
-2. Install Python
-Ensure you have Python 3.x installed.
-
-3. Create a Virtual Environment (Optional but Recommended)
-----------------------------------------------------------
-# Windows
+```bash
+# Windows (PowerShell)
 python -m venv venv
-venv\Scripts\activate
+.\venv\Scripts\Activate.ps1
 
-# Mac/Linux
+# macOS / Linux
 python3 -m venv venv
 source venv/bin/activate
-----------------------------------------------------------
-4. Install Dependencies
-Install the required libraries using the provided requirements.txt:
--------------------------------------------------------------------
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
--------------------------------------------------------------------
-5. Run the Application
-Start the Flask server:
------------------------
+```
+
+### 4. Run the Application
+
+```bash
 python app.py
------------------------
-6. Access the App
-Open your web browser and navigate to: http://127.0.0.1:5000/
+```
 
-📖 How It Works
-The Algorithm (LSB Steganography)
-The application uses the Least Significant Bit method.
+Open your browser and navigate to:
 
-+ Preprocessing: All images are resized to 256x256 pixels and converted to grayscale.
+```text
+http://127.0.0.1:5000/
+```
 
-+ Embedding: The algorithm takes the pixel data of the watermark. It replaces the very last bit (the LSB) of the cover image's pixels with the bit information from the watermark.
-    + Mathematical logic: new_pixel = (cover_pixel & ~1) | (watermark_pixel & 1)
-+ Extraction: To retrieve the watermark, the algorithm isolates the last bit of every pixel in the watermarked image and scales it up to make it visible (0 becomes 0, 1 becomes 255).
+---
 
-+ The Metrics
-    + High PSNR (>30dB) usually indicates that the watermarked image is of high quality and the changes are unnoticeable to the human eye.
+## How It Works
 
-    + High SSIM (~0.99) indicates the structure of the image is preserved.
+1. **Preprocessing (`app.py` / `eco_hiding.py`):**
+   - Uploaded cover and watermark images (`.png`, `.jpg`, `.jpeg`) are read in grayscale (`cv2.IMREAD_GRAYSCALE`) and resized to `256×256`.
+   - For text mode, `generate_text_watermark()` creates a `256×256` grayscale canvas (`uint8`) and renders up to 30 characters centered in white (`255`) using `cv2.FONT_HERSHEY_SIMPLEX`.
+2. **Embedding (`embed_watermark`):**
+   - Iterates over pixels and embeds the watermark bit into the cover pixel's LSB when the intensity difference is below threshold `10`:
+     ```python
+     if abs(int(c_pix) - int(w_pix)) < 10:
+         watermarked[i, j] = (c_pix & ~1) | (w_pix & 1)
+     ```
+3. **Extraction (`extract_watermark`):**
+   - Isolates the LSB of each pixel in the watermarked image and scales it to `0` or `255`:
+     ```python
+     wm_extract[i, j] = (watermarked[i, j] & 1) * 255
+     ```
+4. **Quality Metrics (`compute_metrics`):**
+   - **MSE:** Average squared pixel error between the original and watermarked grayscale images.
+   - **PSNR:** $10 \log_{10}(255^2 / \text{MSE})$ (returns `99.99` when MSE is `0`).
+   - **SSIM:** Structural similarity computed via `skimage.metrics.structural_similarity`.
 
-⚠️ Notes
-+ Grayscale: The current implementation converts all uploads to grayscale for processing.
+---
 
-+ File Formats: Supports .png, .jpg, and .jpeg.
+## Endpoints
 
-+ Upload Folder: The uploads directory is created automatically. It stores the most recent processed images (cover.png, watermarked.png, extracted.png).
+| Route | Method | Description |
+| --- | --- | --- |
+| `/` | `GET`, `POST` | Renders the web interface (`templates/index.html`). |
+| `/process` | `POST` | Accepts `cover_image`, `wm_type` (`image` or `text`), and either `watermark_image` or `wm_text`. Returns JSON with image URLs and `mse`, `psnr`, `ssim`. |
+| `/uploads/<filename>` | `GET` | Serves processed output images from `uploads/`. |
 
-📜 License
-This project is open-source. Feel free to modify and distribute.
+---
+
+## Notes & Current Limitations
+
+- **Grayscale & Fixed Resolution:** All images are converted to grayscale and resized to `256×256` during processing.
+- **Single-User Local Output:** `app.py` writes outputs to fixed filenames inside `uploads/` (`cover.png`, `wm.png`, `cover_shown.png`, `watermarked.png`, `extracted.png`), which is intended for local single-user use.
+- **Algorithm Behavior:** Because `embed_watermark` gates embedding on `abs(int(c_pix) - int(w_pix)) < 10` and reads `w_pix & 1`, unembedded pixels retain the cover image's natural LSBs upon extraction.
+- **Development Mode:** `app.py` runs with `debug=True` when executed directly.
