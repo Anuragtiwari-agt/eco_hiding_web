@@ -75,7 +75,7 @@
 
 <img src="assets/divider.svg" alt="" width="100%" />
 
-## 🛠️ Tech Stack & Project Structure
+## 📦 Tech Stack & Project Structure
 
 | Layer | Technologies |
 | --- | --- |
