@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 44" width="100%" role="img" aria-label="Animated Project Tagline">
+  <defs>
+    <linearGradient id="tagGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#32e4fc" />
+      <stop offset="50%" stop-color="#a78bfa" />
+      <stop offset="100%" stop-color="#64dfdf" />
+    </linearGradient>
+    <clipPath id="reveal1">
+      <rect x="0" y="0" width="0" height="44">
+        <animate attributeName="width" values="0;900;900;0;0;0;0;0;0" keyTimes="0;0.14;0.29;0.33;0.34;0.66;0.67;0.99;1" dur="12s" repeatCount="indefinite" />
+      </rect>
+    </clipPath>
+    <clipPath id="reveal2">
+      <rect x="0" y="0" width="0" height="44">
+        <animate attributeName="width" values="0;0;0;900;900;0;0;0;0" keyTimes="0;0.33;0.34;0.48;0.62;0.66;0.67;0.99;1" dur="12s" repeatCount="indefinite" />
+      </rect>
+    </clipPath>
+    <clipPath id="reveal3">
+      <rect x="0" y="0" width="0" height="44">
+        <animate attributeName="width" values="0;0;0;0;0;900;900;0;0" keyTimes="0;0.66;0.67;0.68;0.69;0.81;0.95;0.99;1" dur="12s" repeatCount="indefinite" />
+      </rect>
+    </clipPath>
+  </defs>
+
+  <rect width="900" height="44" rx="10" fill="#181e38" stroke="#364478" stroke-width="1.2" />
+
+  <g clip-path="url(#reveal1)">
+    <text x="450" y="28" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="18" font-weight="700" fill="url(#tagGrad)">
+      &gt; Hide secret images invisibly inside grayscale cover photos_
+    </text>
+  </g>
+  <g clip-path="url(#reveal2)">
+    <text x="450" y="28" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="18" font-weight="700" fill="url(#tagGrad)">
+      &gt; Render &amp; embed custom text watermarks on the fly (up to 30 chars)_
+    </text>
+  </g>
+  <g clip-path="url(#reveal3)">
+    <text x="450" y="28" text-anchor="middle" font-family="Consolas, Segoe UI, monospace" font-size="18" font-weight="700" fill="url(#tagGrad)">
+      &gt; Evaluate imperceptibility in real time with MSE · PSNR · SSIM_
+    </text>
+  </g>
+</svg>

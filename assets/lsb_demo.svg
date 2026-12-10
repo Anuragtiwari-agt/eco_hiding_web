@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 220" width="100%" role="img" aria-label="Animated LSB Bit-Level Substitution Diagram">
+  <defs>
+    <linearGradient id="lsbBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141930" />
+      <stop offset="100%" stop-color="#1f274a" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1100" height="220" rx="16" fill="url(#lsbBg)" stroke="#3e4b7a" stroke-width="1.5" />
+
+  <text x="550" y="34" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#dbe8ff">
+    Bit-Level Eco-Hiding Substitution (When |C - W| &lt; 10)
+  </text>
+
+  <!-- Cover Byte -->
+  <g transform="translate(55, 62)">
+    <text x="145" y="0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#9de8ff">Cover Pixel (C = 180)</text>
+    <rect x="0" y="12" width="250" height="44" rx="8" fill="#25305c" stroke="#4d62a3" stroke-width="1.4" />
+    <text x="125" y="40" text-anchor="middle" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#e6f4ff" letter-spacing="4">1011010</text>
+    <rect x="256" y="12" width="44" height="44" rx="8" fill="#322c4a" stroke="#f87171" stroke-width="1.8" />
+    <text x="278" y="40" text-anchor="middle" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#fca5a5">0</text>
+    <text x="278" y="74" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#fca5a5">Old LSB</text>
+  </g>
+
+  <!-- Plus / Gate -->
+  <g transform="translate(382, 86)">
+    <rect width="116" height="44" rx="10" fill="#232d56" stroke="#32e4fc" stroke-width="1.5" />
+    <text x="58" y="27" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#32e4fc">W &amp; 1 = 1</text>
+  </g>
+
+  <!-- Animated Arrow 1 -->
+  <path d="M 358 96 L 380 96" stroke="#32e4fc" stroke-width="2" />
+  <path d="M 502 108 L 542 108" stroke="#32e4fc" stroke-width="2" stroke-dasharray="5 4" />
+  <circle cy="108" r="4.5" fill="#32e4fc">
+    <animate attributeName="cx" values="502;542" dur="1.2s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Watermarked Byte -->
+  <g transform="translate(550, 62)">
+    <text x="150" y="0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#a8f5ef">Watermarked Pixel (C' = 181)</text>
+    <rect x="0" y="12" width="250" height="44" rx="8" fill="#25305c" stroke="#4d62a3" stroke-width="1.4" />
+    <text x="125" y="40" text-anchor="middle" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#e6f4ff" letter-spacing="4">1011010</text>
+    <rect x="256" y="12" width="44" height="44" rx="8" fill="#173e4c" stroke="#32e4fc" stroke-width="2">
+      <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="1.6s" repeatCount="indefinite" />
+    </rect>
+    <text x="278" y="40" text-anchor="middle" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#32e4fc">1</text>
+    <text x="278" y="74" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#32e4fc">New LSB</text>
+  </g>
+
+  <!-- Arrow to Extracted -->
+  <path d="M 858 108 L 902 108" stroke="#d0aaff" stroke-width="2" stroke-dasharray="5 4" />
+  <circle cy="108" r="4.5" fill="#d0aaff">
+    <animate attributeName="cx" values="858;902" dur="1.2s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Extracted Output -->
+  <g transform="translate(910, 62)">
+    <text x="72" y="0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#e5c8ff">Extracted</text>
+    <rect x="0" y="12" width="144" height="44" rx="8" fill="#2f2759" stroke="#d0aaff" stroke-width="1.6" />
+    <text x="72" y="39" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#f3e8ff">1 × 255 = 255</text>
+    <text x="72" y="74" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#d0aaff">(pixel &amp; 1) * 255</text>
+  </g>
+
+  <!-- Bottom note -->
+  <text x="550" y="192" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#9fb5e0">
+    Maximum intensity shift per embedded pixel is ±1 (imperceptible to the human eye — PSNR &gt; 55 dB, SSIM ≈ 1.000)
+  </text>
+</svg>
