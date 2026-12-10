@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" role="img" aria-label="Eco-Hiding Watermarker Animated Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141930" />
+      <stop offset="50%" stop-color="#232946" />
+      <stop offset="100%" stop-color="#1a1f3d" />
+    </linearGradient>
+
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="200%" y2="0%">
+      <stop offset="0%" stop-color="#32e4fc" />
+      <stop offset="35%" stop-color="#e0aaff" />
+      <stop offset="65%" stop-color="#64dfdf" />
+      <stop offset="100%" stop-color="#32e4fc" />
+      <animate attributeName="x1" values="0%;-100%;0%" dur="6s" repeatCount="indefinite" />
+      <animate attributeName="x2" values="200%;100%;200%" dur="6s" repeatCount="indefinite" />
+    </linearGradient>
+
+    <radialGradient id="blobCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#32e4fc" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#32e4fc" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="blobPurple" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7f55fb" stop-opacity="0.46" />
+      <stop offset="100%" stop-color="#7f55fb" stop-opacity="0" />
+    </radialGradient>
+
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#64dfdf" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1200" height="320" rx="22" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Base & Grid -->
+    <rect width="1200" height="320" fill="url(#bgGrad)" />
+    <rect width="1200" height="320" fill="url(#grid)" />
+
+    <!-- Animated Glowing Blobs -->
+    <circle cx="930" cy="95" r="240" fill="url(#blobPurple)">
+      <animate attributeName="cx" values="930;870;960;930" dur="10s" repeatCount="indefinite" />
+      <animate attributeName="cy" values="95;135;75;95" dur="10s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="250" cy="240" r="210" fill="url(#blobCyan)">
+      <animate attributeName="cx" values="250;310;220;250" dur="9s" repeatCount="indefinite" />
+      <animate attributeName="cy" values="240;205;255;240" dur="9s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Floating Binary Steganography Particles -->
+    <g font-family="Consolas, monospace" font-size="14" fill="#64dfdf" opacity="0.35">
+      <text x="110" y="75">01011001
+        <animate attributeName="y" values="85;55;85" dur="5s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.15;0.55;0.15" dur="5s" repeatCount="indefinite" />
+      </text>
+      <text x="1020" y="250">11001010
+        <animate attributeName="y" values="260;228;260" dur="6s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.15;0.55;0.15" dur="6s" repeatCount="indefinite" />
+      </text>
+      <text x="165" y="265">LSB &amp; 1
+        <animate attributeName="opacity" values="0.1;0.45;0.1" dur="4.5s" repeatCount="indefinite" />
+      </text>
+      <text x="985" y="78">PSNR / SSIM
+        <animate attributeName="opacity" values="0.1;0.45;0.1" dur="4.8s" repeatCount="indefinite" />
+      </text>
+    </g>
+
+    <!-- Glassmorphic Inner Frame -->
+    <rect x="44" y="28" width="1112" height="264" rx="20" fill="#ffffff" fill-opacity="0.06" stroke="#a5cfff" stroke-opacity="0.22" stroke-width="1.5" />
+
+    <!-- Top Status Pill -->
+    <g transform="translate(475, 52)">
+      <rect width="250" height="30" rx="15" fill="#1e2749" stroke="#32e4fc" stroke-opacity="0.65" stroke-width="1.2" />
+      <circle cx="22" cy="15" r="5" fill="#32e4fc">
+        <animate attributeName="r" values="4;6.5;4" dur="1.8s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="1;0.4;1" dur="1.8s" repeatCount="indefinite" />
+      </circle>
+      <text x="38" y="20" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4" fill="#d9f9ff">LSB STEGANOGRAPHY</text>
+    </g>
+
+    <!-- Main Animated Gradient Title -->
+    <text x="600" y="152" text-anchor="middle" font-family="Impact, Segoe UI, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="4" fill="url(#titleGrad)">
+      ECO-HIDING WATERMARKER
+    </text>
+
+    <!-- Animated Underline Sweep -->
+    <rect x="260" y="170" width="680" height="3" rx="1.5" fill="#32e4fc" fill-opacity="0.25" />
+    <rect x="260" y="170" width="180" height="3" rx="1.5" fill="url(#titleGrad)">
+      <animate attributeName="x" values="260;760;260" dur="4.2s" repeatCount="indefinite" />
+    </rect>
+
+    <!-- Subtitle -->
+    <text x="600" y="208" text-anchor="middle" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="21" fill="#dbe8ff">
+      Invisible Image &amp; Text Watermarking with Real-Time MSE · PSNR · SSIM Metrics
+    </text>
+
+    <!-- Feature Chips -->
+    <g font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" font-weight="600" fill="#e6f4ff">
+      <g transform="translate(226, 232)">
+        <rect width="165" height="34" rx="10" fill="#27325c" stroke="#32e4fc" stroke-opacity="0.45" />
+        <text x="82.5" y="22" text-anchor="middle">Image-in-Image</text>
+      </g>
+      <g transform="translate(413, 232)">
+        <rect width="165" height="34" rx="10" fill="#27325c" stroke="#7f55fb" stroke-opacity="0.55" />
+        <text x="82.5" y="22" text-anchor="middle">Text-in-Image</text>
+      </g>
+      <g transform="translate(600, 232)">
+        <rect width="185" height="34" rx="10" fill="#27325c" stroke="#64dfdf" stroke-opacity="0.45" />
+        <text x="92.5" y="22" text-anchor="middle">Flask + OpenCV</text>
+      </g>
+      <g transform="translate(807, 232)">
+        <rect width="168" height="34" rx="10" fill="#27325c" stroke="#d0aaff" stroke-opacity="0.5" />
+        <text x="84" y="22" text-anchor="middle">Glassmorphism UI</text>
+      </g>
+    </g>
+  </g>
+</svg>
