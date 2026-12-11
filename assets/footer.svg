@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 210" width="100%" role="img" aria-label="Eco-Hiding Watermarker Animated Footer">
+  <defs>
+    <linearGradient id="fBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141930" />
+      <stop offset="50%" stop-color="#232946" />
+      <stop offset="100%" stop-color="#181d38" />
+    </linearGradient>
+
+    <linearGradient id="fTextGrad" x1="0%" y1="0%" x2="200%" y2="0%">
+      <stop offset="0%" stop-color="#32e4fc" />
+      <stop offset="35%" stop-color="#e0aaff" />
+      <stop offset="65%" stop-color="#64dfdf" />
+      <stop offset="100%" stop-color="#32e4fc" />
+      <animate attributeName="x1" values="0%;-100%;0%" dur="6s" repeatCount="indefinite" />
+      <animate attributeName="x2" values="200%;100%;200%" dur="6s" repeatCount="indefinite" />
+    </linearGradient>
+
+    <radialGradient id="fBlobCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#32e4fc" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#32e4fc" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="fBlobPurple" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7f55fb" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#7f55fb" stop-opacity="0" />
+    </radialGradient>
+
+    <pattern id="fGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#64dfdf" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+
+    <clipPath id="fClip">
+      <rect x="0" y="0" width="1200" height="210" rx="20" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#fClip)">
+    <rect width="1200" height="210" fill="url(#fBgGrad)" />
+    <rect width="1200" height="210" fill="url(#fGrid)" />
+
+    <!-- Drifting Glow Blobs -->
+    <circle cx="240" cy="110" r="190" fill="url(#fBlobCyan)">
+      <animate attributeName="cx" values="240;305;215;240" dur="9s" repeatCount="indefinite" />
+      <animate attributeName="cy" values="110;85;130;110" dur="9s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="960" cy="100" r="200" fill="url(#fBlobPurple)">
+      <animate attributeName="cx" values="960;900;990;960" dur="10s" repeatCount="indefinite" />
+      <animate attributeName="cy" values="100;130;80;100" dur="10s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Subtle Floating Steganography Accents -->
+    <g font-family="Consolas, monospace" font-size="13" fill="#64dfdf" opacity="0.35">
+      <text x="86" y="64">01101011
+        <animate attributeName="y" values="70;52;70" dur="4.8s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.15;0.5;0.15" dur="4.8s" repeatCount="indefinite" />
+      </text>
+      <text x="1038" y="162">10110100
+        <animate attributeName="y" values="166;148;166" dur="5.2s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.15;0.5;0.15" dur="5.2s" repeatCount="indefinite" />
+      </text>
+    </g>
+
+    <!-- Glassmorphic Inner Card -->
+    <rect x="44" y="20" width="1112" height="170" rx="18" fill="#ffffff" fill-opacity="0.06" stroke="#a5cfff" stroke-opacity="0.24" stroke-width="1.5" />
+
+    <!-- Animated Status Pill -->
+    <g transform="translate(458, 36)">
+      <rect width="284" height="28" rx="14" fill="#1b2344" stroke="#32e4fc" stroke-opacity="0.6" stroke-width="1.2" />
+      <circle cx="20" cy="14" r="4.5" fill="#32e4fc">
+        <animate attributeName="r" values="3.5;6;3.5" dur="1.8s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite" />
+      </circle>
+      <text x="35" y="18.5" font-family="Consolas, Segoe UI, monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#d9f9ff">OPEN SOURCE · @Anuragtiwari-agt</text>
+    </g>
+
+    <!-- Main Gradient Title -->
+    <text x="600" y="108" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="2.5" fill="url(#fTextGrad)">
+      BUILT BY ANURAG TIWARI
+    </text>
+
+    <!-- Animated Accent Sweep Line -->
+    <rect x="330" y="122" width="540" height="2.5" rx="1.25" fill="#32e4fc" fill-opacity="0.22" />
+    <rect x="330" y="122" width="150" height="2.5" rx="1.25" fill="url(#fTextGrad)">
+      <animate attributeName="x" values="330;720;330" dur="4s" repeatCount="indefinite" />
+    </rect>
+
+    <!-- Subtitle / Project Summary -->
+    <text x="600" y="156" text-anchor="middle" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="16" fill="#cfe2ff">
+      Eco-Hiding Watermarker · Grayscale LSB Steganography · Python, Flask, OpenCV &amp; scikit-image
+    </text>
+  </g>
+</svg>

@@ -1,3 +1,5 @@
+<a id="top"></a>
+
 <div align="center">
 
   <img src="assets/banner.svg" alt="Eco-Hiding Watermarker Animated Banner" width="100%" />
@@ -92,6 +94,7 @@ eco_hiding_web/
 │   ├── divider.svg               # Animated glowing section divider
 │   ├── pipeline.svg              # Animated watermarking pipeline diagram
 │   ├── lsb_demo.svg              # Animated bit-level LSB substitution explainer
+│   ├── footer.svg                # Animated project footer banner
 │   ├── demo.gif                  # Auto-playing README walkthrough animation
 │   └── demo.mp4                  # Full H.264 MP4 project demo video
 ├── app.py                        # Flask server & routes (/, /process, /uploads/<filename>)
@@ -192,8 +195,27 @@ Open **`http://127.0.0.1:5000/`** in your browser, upload a cover image, select 
 - **Algorithm Behavior:** Because `embed_watermark` gates on `abs(int(c_pix) - int(w_pix)) < 10` and reads `w_pix & 1`, unembedded pixels retain the cover image's original LSBs upon extraction.
 - **Development Server:** `app.py` launches with `debug=True` for local development.
 
----
+<img src="assets/divider.svg" alt="" width="100%" />
 
 <div align="center">
-  <sub>Built by <a href="https://github.com/Anuragtiwari-agt">Anurag Tiwari</a> • <a href="https://github.com/Anuragtiwari-agt/eco_hiding_web">eco_hiding_web</a></sub>
+
+  <img src="assets/footer.svg" alt="Built by Anurag Tiwari — Eco-Hiding Watermarker" width="100%" />
+
+  <br /><br />
+
+  <p>
+    <a href="https://github.com/Anuragtiwari-agt">
+      <img src="https://img.shields.io/badge/Author-%40Anuragtiwari--agt-32e4fc?style=for-the-badge&logo=github&logoColor=white&labelColor=1b2344" alt="Author @Anuragtiwari-agt" />
+    </a>
+    <a href="https://github.com/Anuragtiwari-agt/eco_hiding_web">
+      <img src="https://img.shields.io/badge/Repo-eco__hiding__web-7f55fb?style=for-the-badge&logo=github&logoColor=white&labelColor=1b2344" alt="Repository eco_hiding_web" />
+    </a>
+    <a href="assets/demo.mp4">
+      <img src="https://img.shields.io/badge/Demo-Watch%20MP4-64dfdf?style=for-the-badge&labelColor=1b2344" alt="Watch MP4 Demo" />
+    </a>
+    <a href="#top">
+      <img src="https://img.shields.io/badge/%E2%AC%86%20Back%20to%20Top-README-d0aaff?style=for-the-badge&labelColor=1b2344" alt="Back to Top" />
+    </a>
+  </p>
+
 </div>
